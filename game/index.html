@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embervale — The Lantern Road</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%23ffb84d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="vignette"></div>
+
+<section id="title-screen" class="panel-screen">
+  <div class="title-card">
+    <p class="eyebrow">AN OPEN-WORLD LANTERN QUEST</p>
+    <h1>EMBERVALE</h1>
+    <p class="subtitle">The Lantern Road</p>
+    <p class="blurb">The eight waystone lanterns of the vale have gone dark.
+      Cross meadow, pinewood, lake and dune on foot or by windcart,
+      gather star-embers, and light the road home before the long night.</p>
+    <button id="start-btn" type="button">Begin the journey</button>
+    <div class="controls-grid">
+      <span><kbd>W A S D</kbd> walk / drive</span>
+      <span><kbd>Shift</kbd> sprint</span>
+      <span><kbd>E</kbd> talk · light · ride</span>
+      <span><kbd>M</kbd> map of the vale</span>
+      <span><kbd>Mouse</kbd> aim the lantern</span>
+      <span><kbd>Space</kbd> hop</span>
+    </div>
+  </div>
+</section>
+
+<section id="hud" hidden>
+  <div id="quest-card">
+    <p class="quest-eyebrow">MAIN QUEST</p>
+    <h2 id="quest-title">Light the Lantern Road</h2>
+    <p id="quest-text">Relight the waystone lanterns of Embervale.</p>
+    <div id="quest-progress"><div id="quest-bar"></div></div>
+    <p id="quest-count">Lanterns lit 0 / 8</p>
+  </div>
+
+  <div id="top-right">
+    <canvas id="minimap" width="196" height="142"></canvas>
+    <div id="clock-card"><span id="clock-icon">☀</span><span id="clock-text">Morning</span></div>
+  </div>
+
+  <div id="bottom-left">
+    <div class="meter-label">Stamina</div>
+    <div class="meter"><div id="stamina-bar"></div></div>
+    <div id="ember-count">✦ Star-embers <b id="embers">0</b></div>
+  </div>
+
+  <div id="compass"><div id="compass-strip"></div><div id="compass-needle">◆</div></div>
+  <div id="prompt" hidden></div>
+  <div id="toast" hidden></div>
+  <div id="place-banner" hidden><p id="place-eyebrow">DISCOVERED</p><h2 id="place-name"></h2></div>
+</section>
+
+<section id="map-screen" hidden>
+  <div class="map-card">
+    <header><h2>Map of Embervale</h2><span>Press <kbd>M</kbd> or <kbd>Esc</kbd> to return</span></header>
+    <canvas id="bigmap" width="920" height="664"></canvas>
+    <footer id="map-legend"></footer>
+  </div>
+</section>
+
+<section id="win-screen" class="panel-screen" hidden>
+  <div class="title-card">
+    <p class="eyebrow">THE ROAD IS LIT</p>
+    <h1 class="win-title">Dawn over Embervale</h1>
+    <p class="blurb" id="win-text">Every waystone burns again.</p>
+    <button id="again-btn" type="button">Keep exploring</button>
+  </div>
+</section>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
